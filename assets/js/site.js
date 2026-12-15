@@ -38,13 +38,14 @@
 
   /* ---------- Qui je suis ---------- */
   const ab = C.about || {};
-  if (ab.name) $("#aboutName").textContent = ab.name;
-  if (ab.bio) $("#aboutBio").textContent = ab.bio;
-  if (ab.photo) {
-    const img = new Image(); img.src = ab.photo; img.alt = ab.name ? "Portrait de " + ab.name : "Portrait";
-    img.width = 400; img.height = 400; img.loading = "lazy";
-    const box = $("#aboutPhoto"); box.textContent = ""; box.appendChild(img); box.classList.add("has-photo");
-  }
+  if (ab.name) $$("[data-name]").forEach(e => e.textContent = ab.name);
+  if (ab.bio) { const b = $("#aboutBio"); b.textContent = ""; ab.bio.split(/\n\s*\n/).forEach(t => { const p = document.createElement("p"); p.textContent = t.trim(); b.appendChild(p); }); }
+  if (ab.photo) $$("[data-portrait]").forEach(box => {
+    const img = new Image(); img.src = ab.photo; img.alt = box.id ? "Portrait de " + (ab.name || "LP Design") : "";
+    img.width = 800; img.height = 1000; img.loading = box.id ? "lazy" : "eager";
+    box.textContent = ""; box.appendChild(img); box.classList.add("has-photo");
+  });
+  else if (isPreview) { const lp = $("#aboutPhoto"); if (lp) lp.dataset.hint = "Aperçu · votre photo ici (config.js)"; }
 
   /* ---------- Mentions légales ---------- */
   (function () {

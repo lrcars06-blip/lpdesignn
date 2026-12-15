@@ -489,3 +489,55 @@ legend { margin-bottom: 10px; }
 .chat-fab, .mobile-cta .btn { box-shadow: 0 0 0 1px rgba(246,245,241,.22), 0 14px 34px -14px rgba(20,20,19,.55); }
 @media (max-width: 560px) { .hero-proof b { font-size: 19px; } }
 .steps:has(+ .film[hidden]), .steps:has(+ * + .film[hidden]) { margin-bottom: 0; }
+
+/* ================= Version personnelle ================= */
+:root { --bg: #f5f2ec; --card: #fbf9f5; --bg-2: #ece8e0; --accent: #a4532f; }
+.nav.is-scrolled, .nav.is-open { background: rgba(245,242,236,.86); }
+::selection { background: var(--accent); color: #fff; }
+
+/* Une seule couleur chaude, utilisée avec parcimonie */
+.hero-title em, .h2 em, .sign { color: var(--accent); }
+.h2 em.muted { color: var(--accent); opacity: .85; }
+.espace .h2 em { color: #d9926f; }
+.kicker::before, .ticks li::before { background: var(--accent); }
+.works-bar i { background: var(--accent); }
+.dot { background: var(--accent); }
+.work:hover em { color: var(--accent); border-color: var(--accent); }
+.faq summary::before, .faq summary::after { background: var(--accent); }
+.steps li { border-top-color: var(--line-2); }
+.steps li span { color: var(--accent); }
+.is-featured .ticks li::before, .sub-hot .ticks li::before, .is-glow .ticks li::before { background: #d9926f; }
+
+/* Signature : italique serif, comme une fin de lettre */
+.sign { font: italic 400 34px/1 var(--serif); margin: 0; }
+.sign::before { content: "— "; }
+
+/* Hero : bonjour + portrait */
+.eyebrow { gap: 12px; font-size: 15px; color: var(--ink-2); }
+.eyebrow b { font-weight: 600; }
+.eyebrow-face { flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--ink); color: var(--bg); font: 400 20px/1 var(--serif); }
+.eyebrow-face img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Hero : mot manuscrit posé sur les réalisations */
+.note { position: absolute; right: 2%; bottom: -2%; width: min(330px, 70%); margin: 0; padding: 22px 24px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 24px 50px -24px rgba(20,20,19,.3); transform: rotate(-1.5deg); }
+.note blockquote { margin: 0 0 10px; font: italic 400 20px/1.32 var(--serif); color: var(--ink); }
+.note .sign { font-size: 28px; text-align: right; }
+.hero-caption { display: none; }
+
+/* Qui je suis : la lettre */
+.lettre { background: var(--bg-2); }
+.lettre-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(48px, 8vw, 120px); align-items: center; }
+.lettre-photo { position: relative; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; background: var(--ink); display: grid; place-items: center; }
+.lettre-photo img { width: 100%; height: 100%; object-fit: cover; }
+.lettre-photo .about-initials { font: italic 400 clamp(160px, 20vw, 260px)/1 var(--serif); color: var(--bg); opacity: .9; }
+.lettre-photo:not(.has-photo)::after { content: attr(data-hint); position: absolute; left: 16px; bottom: 14px; font: 500 10.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #8f8e87; }
+.lettre-body p { font-size: clamp(17px, 1.5vw, 19.5px); line-height: 1.7; color: var(--ink-2); margin: 0 0 18px; max-width: 580px; }
+.lettre-body { margin: 32px 0 26px; }
+.lettre .sign { font-size: 44px; }
+.section.lettre + .section { border-top: 0; }
+@media (max-width: 860px) {
+  .lettre-grid { grid-template-columns: 1fr; gap: 40px; }
+  .lettre-photo { max-width: 340px; }
+  .note { right: 0; bottom: -6%; }
+}
+@media (max-width: 560px) { .note blockquote { font-size: 17px; } .note { padding: 16px 18px 14px; width: 78%; } }

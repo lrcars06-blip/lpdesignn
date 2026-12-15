@@ -30,9 +30,9 @@ window.CONFIG = {
 
   // Section « Qui je suis »
   about: {
-    name: "",         // ex. "Léo, développeur web"
+    name: "Léo",      // prénom affiché dans le hero, la signature et le pied de page
     photo: "",        // ex. "assets/img/portrait.webp" (format carré conseillé, 800×800)
-    bio: ""           // vide = texte par défaut
+    bio: ""           // vide = texte par défaut (dans index.html, section « Qui je suis »)
   },
 
   // Assistant IA (chat). Nécessite la variable ANTHROPIC_API_KEY sur Vercel. false = bulle masquée.
