@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LP Design · Création de sites internet, Google et réseaux sociaux pour artisans et commerces</title>
 <meta name="description" content="Sites internet sur-mesure, fiche Google Business, référencement local et réseaux sociaux pour artisans et commerces. Prix fixes dès 1 090 €, suivi mensuel dès 59 €.">
-<meta name="theme-color" content="#07070f">
+<meta name="theme-color" content="#f6f5f1">
 <!-- À la mise en ligne sur votre domaine : remplacer https://lpdesignn.vercel.app dans les 3 lignes ci-dessous et dans le bloc JSON-LD. -->
 <link rel="canonical" href="https://lpdesignn.vercel.app/">
 <meta property="og:url" content="https://lpdesignn.vercel.app/">
@@ -20,8 +20,9 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=4">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -71,19 +72,12 @@
 
   <!-- ===================== HERO ===================== -->
   <section class="hero" id="contenu">
-    <div class="hero-bg" aria-hidden="true">
-      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-      <div class="grid-lines"></div>
-      <div class="grain"></div>
-    </div>
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>Artisans, commerces, indépendants · partout en France</p>
+        <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>Artisans, commerces, indépendants · partout en France</p>
         <h1 class="hero-title reveal">
-          <span class="line">Votre entreprise,</span>
-          <span class="line"><em class="grad">visible.</em></span>
-          <span class="line">Vos clients,</span>
-          <span class="line"><em class="grad grad-2">accueillis.</em></span>
+          <span class="line">Votre entreprise, <em>visible.</em></span>
+          <span class="line">Vos clients, <em>accueillis.</em></span>
         </h1>
         <p class="hero-lead reveal">Je crée votre site sur-mesure, je vous place sur Google, j'anime vos réseaux sociaux. Et vous pilotez tout depuis votre espace client.</p>
         <div class="hero-cta reveal">
@@ -97,20 +91,10 @@
         </ul>
       </div>
 
-      <div class="hero-visual" id="heroVisual" aria-hidden="true">
-        <div class="device device-back" data-depth="18"><div class="browser-bar"><i></i><i></i><i></i><span>institutdorfeuil.com</span></div><img src="assets/img/realisations/dorfeuil.webp" alt="" width="960" height="600"></div>
-        <div class="device device-mid" data-depth="30"><div class="browser-bar"><i></i><i></i><i></i><span>livelec55.com</span></div><img src="assets/img/realisations/livelec55.webp" alt="" width="960" height="600"></div>
-        <div class="device device-front" data-depth="46"><div class="browser-bar"><i></i><i></i><i></i><span>ohmydonutreims.com</span></div><img src="assets/img/realisations/ohmydonut.webp" alt="" width="960" height="600" fetchpriority="high"></div>
-        <div class="float-card fc-google" data-depth="60">
-          <small class="tag">Exemple</small>
-          <b>Votre entreprise</b>
-          <span class="stars">★★★★★</span>
-          <small><span class="open">Ouvert</span> · Appeler · Itinéraire</small>
-        </div>
-        <div class="float-card fc-notif" data-depth="70">
-          <span class="notif-ico">✓</span>
-          <div><b>Modification en ligne</b><small>« Nouveaux horaires de Noël »</small></div>
-        </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="device device-back"><div class="browser-bar"><i></i><i></i><i></i><span>livelec55.com</span></div><img src="assets/img/realisations/livelec55.webp" alt="" width="960" height="600"></div>
+        <div class="device device-front"><div class="browser-bar"><i></i><i></i><i></i><span>ohmydonutreims.com</span></div><img src="assets/img/realisations/ohmydonut.webp" alt="" width="960" height="600" fetchpriority="high"></div>
+        <p class="hero-caption">Oh My Donut · Reims<br><span>Site livré, en ligne</span></p>
       </div>
     </div>
 
@@ -127,12 +111,12 @@
     <div class="wrap">
       <div class="section-head reveal">
         <p class="kicker">Ce que fait LP Design</p>
-        <h2 class="h2">Un magasin au milieu d'une rue.<br><span class="muted">Puis on remplit la rue.</span></h2>
+        <h2 class="h2">Un magasin au milieu d'une rue.<br><em class="muted">Puis on remplit la rue.</em></h2>
         <p class="lead">Un magasin sans passage ne vend rien. Du passage sans personne à l'accueil non plus. Je m'occupe des quatre.</p>
       </div>
 
       <div class="pillars">
-        <article class="pillar reveal" style="--c: var(--blue)">
+        <article class="pillar reveal">
           <div class="pillar-text">
             <span class="pillar-num">01 · Le magasin</span>
             <h3>Votre site internet, sur-mesure.</h3>
@@ -156,7 +140,7 @@
           </div>
         </article>
 
-        <article class="pillar reveal" style="--c: var(--violet)">
+        <article class="pillar reveal">
           <div class="pillar-text">
             <span class="pillar-num">02 · La rue</span>
             <h3>Google amène vos clients devant la vitrine.</h3>
@@ -180,7 +164,7 @@
           </div>
         </article>
 
-        <article class="pillar reveal" style="--c: var(--pink)">
+        <article class="pillar reveal">
           <div class="pillar-text">
             <span class="pillar-num">03 · La vie du quartier</span>
             <h3>Vos réseaux sociaux, animés pour vous.</h3>
@@ -196,14 +180,14 @@
               <div class="post">
                 <div class="post-head"><i></i><b>votre_entreprise</b></div>
                 <div class="post-img"><img src="assets/img/realisations/lacaravane.webp" alt="" width="960" height="600" loading="lazy"></div>
-                <div class="post-actions"><span>♥ 128</span><span>💬 14</span></div>
+                <div class="post-actions"><span>128 j'aime</span><span>14 commentaires</span></div>
                 <p>Chantier terminé cette semaine. Avant / après, glissez →</p>
               </div>
             </div>
           </div>
         </article>
 
-        <article class="pillar reveal" style="--c: var(--sun)">
+        <article class="pillar reveal">
           <div class="pillar-text">
             <span class="pillar-num">04 · La porte</span>
             <h3>Quelqu'un répond à chaque client.</h3>
@@ -243,11 +227,10 @@
 
   <!-- ===================== ESPACE CLIENT ===================== -->
   <section class="section espace" id="espace">
-    <div class="espace-glow" aria-hidden="true"></div>
-    <div class="wrap espace-grid">
+        <div class="wrap espace-grid">
       <div class="espace-copy reveal">
         <p class="kicker">Espace client <span class="badge-soon" id="espaceBadge">Bientôt disponible</span></p>
-        <h2 class="h2">Votre site, piloté<br>depuis votre téléphone.</h2>
+        <h2 class="h2">Votre site, piloté<br><em>depuis votre téléphone.</em></h2>
         <p class="lead">Fini les SMS perdus et les e-mails éparpillés. Dans votre espace, vous choisissez la page, vous écrivez ce qui change, vous déposez vos photos. Vous suivez chaque demande jusqu'à sa mise en ligne.</p>
         <ul class="espace-list">
           <li><b>Modifier mon site.</b> Horaires, prix, textes, photos : page par page.</li>
@@ -470,7 +453,8 @@
         <li class="reveal"><span>03</span><h3>Je construis</h3><p>Site, fiche Google, assistant IA. Vous validez chaque étape.</p></li>
         <li class="reveal"><span>04</span><h3>Mise en ligne</h3><p>Tout est actif. Ensuite, vous pilotez depuis votre espace client.</p></li>
       </ol>
-      <figure class="film reveal">
+      <!-- Vidéo masquée : elle reprend l'ancienne charte bleu/violet. À refaire dans le nouveau style, puis retirer « hidden ». -->
+      <figure class="film reveal" hidden>
         <video id="film" controls playsinline muted preload="none" poster="assets/img/video-poster.jpg" aria-label="LP Design en 40 secondes">
           <source src="lp-design-motion.webm?v=3" type="video/webm">
           <source src="lp-design-motion.mp4?v=3" type="video/mp4">
@@ -538,8 +522,7 @@
 
   <!-- ===================== FORMULAIRE ===================== -->
   <section class="section projet" id="projet">
-    <div class="projet-glow" aria-hidden="true"></div>
-    <div class="wrap projet-grid">
+        <div class="wrap projet-grid">
       <div class="projet-side reveal">
         <p class="kicker">Votre projet</p>
         <h2 class="h2">Parlez-moi de votre activité.</h2>
@@ -637,7 +620,7 @@
 <!-- ===================== ASSISTANT (chat) ===================== -->
 <div class="chat" id="chat">
   <button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel">
-    <span class="chat-fab-ico" aria-hidden="true">✦</span><span class="chat-fab-txt">Une question ?</span>
+    <span class="chat-fab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="chat-fab-txt">Une question ?</span>
   </button>
   <section class="chat-panel" id="chatPanel" role="dialog" aria-label="Assistant LP Design" hidden>
     <header class="chat-head">
@@ -665,7 +648,7 @@
 <a class="wa-float" id="waFloat" hidden target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 <div class="mobile-cta" id="mobileCta"><a class="btn btn-primary btn-block" href="#projet">Démarrer mon projet · dès 1 090 €</a></div>
 
-<script src="assets/js/config.js?v=4"></script>
-<script src="assets/js/site.js?v=4" defer></script>
+<script src="assets/js/config.js?v=5"></script>
+<script src="assets/js/site.js?v=5" defer></script>
 </body>
 </html>
