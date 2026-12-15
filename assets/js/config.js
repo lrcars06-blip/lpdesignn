@@ -35,6 +35,9 @@ window.CONFIG = {
     bio: ""           // vide = texte par défaut
   },
 
+  // Assistant IA (chat). Nécessite la variable ANTHROPIC_API_KEY sur Vercel. false = bulle masquée.
+  chatbot: true,
+
   // Statistiques Plausible, sans cookie : domaine du site, ex. "lpdesign.fr". Vide = aucune statistique.
   plausibleDomain: "",
 

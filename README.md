@@ -22,6 +22,7 @@ lp-design-motion.mp4/.webm la vidéo
 | `about.name`, `about.photo` | section « Qui je suis » |
 | `testimonials` | vrais avis clients, avec leur accord (vide = section masquée) |
 | `espaceUrl` | adresse de l'espace client quand il existera |
+| `chatbot` | bulle de l'assistant IA (`false` = masquée) |
 
 Les avis d'exemple (`placeholderTestimonials`) ne s'affichent qu'en local, sur les aperçus Vercel de branche
 (adresse contenant `-git-`) ou avec `?apercu` dans l'adresse. Jamais en production.
@@ -34,3 +35,11 @@ Quand le domaine est choisi, remplacer `https://lpdesignn.vercel.app` dans `inde
 ## Mise en ligne
 
 Importer le dépôt sur Vercel (preset « Other », aucun build).
+
+## Assistant IA (chat)
+
+- Code : `api/chat.js` (fonction Vercel), interface dans `index.html` + `assets/js/site.js`.
+- Ce qu'il sait : **uniquement** `api/knowledge.md`. Les lignes `[À COMPLÉTER]` sont ignorées : il renvoie alors vers le formulaire.
+- À configurer sur Vercel : Settings → Environment Variables → `ANTHROPIC_API_KEY` (clé créée sur platform.claude.com).
+  Sans clé, la bulle affiche un message de secours qui renvoie vers la FAQ et le formulaire.
+- Modèle : `claude-opus-5-5`, effort `low`, prompt mis en cache 1 h. Limite : 20 questions / 10 min par visiteur.

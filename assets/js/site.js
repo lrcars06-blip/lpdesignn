@@ -298,3 +298,55 @@
     new IntersectionObserver(e => { inHero = e[0].isIntersecting; apply(); }, { threshold: 0.15 }).observe(hero);
   })();
 })();
+
+/* ---------- Assistant IA (chat) ---------- */
+(function () {
+  "use strict";
+  const C = window.CONFIG || {};
+  const root = document.getElementById("chat");
+  if (!root) return;
+  if (C.chatbot === false) { root.hidden = true; return; }
+  const fab = document.getElementById("chatFab"), panel = document.getElementById("chatPanel"),
+        log = document.getElementById("chatLog"), form = document.getElementById("chatForm"),
+        input = document.getElementById("chatInput"), close = document.getElementById("chatClose"),
+        suggest = document.getElementById("chatSuggest");
+  const history = []; let busy = false;
+  const FALLBACK = "L'assistant n'est pas disponible pour le moment. Les réponses aux questions courantes sont dans la FAQ, et le formulaire en bas de page vous garantit une réponse sous 48 h.";
+
+  const setOpen = open => {
+    panel.hidden = !open; root.classList.toggle("is-open", open);
+    fab.setAttribute("aria-expanded", String(open));
+    if (open) input.focus(); else fab.focus();
+  };
+  fab.addEventListener("click", () => setOpen(true));
+  close.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) setOpen(false); });
+
+  const bubble = (text, who) => {
+    const d = document.createElement("div"); d.className = "bubble " + who; d.textContent = text;
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  };
+
+  async function ask(q) {
+    q = q.trim(); if (!q || busy) return;
+    busy = true; form.querySelector("button").disabled = true; suggest.hidden = true;
+    bubble(q, "me"); history.push({ role: "user", content: q });
+    const wait = bubble("", "bot wait");
+    try {
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: history }) });
+      const data = await r.json().catch(() => ({}));
+      let reply;
+      if (r.ok && data.reply) reply = data.reply;
+      else if (r.status === 429) reply = "Beaucoup de questions d'un coup ! Réessayez dans quelques minutes, ou utilisez le formulaire en bas de page.";
+      else reply = FALLBACK;
+      wait.classList.remove("wait"); wait.textContent = reply;
+      if (r.ok && data.reply) history.push({ role: "assistant", content: reply }); else history.pop();
+    } catch (e) {
+      wait.classList.remove("wait"); wait.textContent = FALLBACK; history.pop();
+    } finally {
+      busy = false; form.querySelector("button").disabled = false; log.scrollTop = log.scrollHeight; input.focus();
+    }
+  }
+  form.addEventListener("submit", e => { e.preventDefault(); const q = input.value; input.value = ""; ask(q); });
+  suggest.addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
+})();
