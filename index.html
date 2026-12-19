@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LP Design · Création de sites internet, Google et réseaux sociaux pour artisans et commerces</title>
 <meta name="description" content="Sites internet sur-mesure, fiche Google Business, référencement local et réseaux sociaux pour artisans et commerces. Prix fixes dès 1 090 €, suivi mensuel dès 59 €.">
-<meta name="theme-color" content="#f6f5f1">
+<meta name="theme-color" content="#0b0d12">
 <!-- À la mise en ligne sur votre domaine : remplacer https://lpdesignn.vercel.app dans les 3 lignes ci-dessous et dans le bloc JSON-LD. -->
 <link rel="canonical" href="https://lpdesignn.vercel.app/">
 <meta property="og:url" content="https://lpdesignn.vercel.app/">
@@ -22,7 +22,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=6">
+<link rel="stylesheet" href="assets/css/site.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,6 +40,9 @@
 <body>
 
 <a class="skip" href="#contenu">Aller au contenu</a>
+<div class="loader" id="loader" aria-hidden="true"><span class="loader-mark">LP</span><span class="loader-num" id="loaderNum">0</span></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
 <!-- ===================== NAVIGATION ===================== -->
 <header class="nav" id="nav">
@@ -72,34 +75,33 @@
 
   <!-- ===================== HERO ===================== -->
   <section class="hero" id="contenu">
+    <div class="hero-media" aria-hidden="true">
+      <img class="hero-poster" data-media="heroPoster" alt="" decoding="async" fetchpriority="high">
+      <video class="hero-video" data-media="heroVideo" muted loop playsinline preload="metadata"></video>
+      <div class="hero-shade"></div>
+    </div>
     <div class="wrap hero-in">
-      <div class="hero-copy">
-        <p class="eyebrow reveal"><span class="eyebrow-face" data-portrait aria-hidden="true"><span>L</span></span><span>Bonjour, moi c'est <b data-name>Léo</b>. Je crée des sites pour les artisans et les commerces.</span></p>
-        <h1 class="hero-title reveal">
-          <span class="line">Votre entreprise, <em>visible.</em></span>
-          <span class="line">Vos clients, <em>accueillis.</em></span>
-        </h1>
-        <p class="hero-lead reveal">Je crée votre site sur-mesure, je vous place sur Google, j'anime vos réseaux sociaux. Et vous pilotez tout depuis votre espace client.</p>
-        <div class="hero-cta reveal">
-          <a class="btn btn-primary btn-lg" href="#projet">Démarrer mon projet <span aria-hidden="true">→</span></a>
+      <p class="eyebrow"><span class="eyebrow-face" data-portrait><span>L</span></span><span>Bonjour, moi c'est <b data-name>Léo</b>. Je crée des sites pour les artisans et les commerces.</span></p>
+      <h1 class="hero-title" aria-label="Votre entreprise, visible. Vos clients, accueillis.">
+        <span class="line" aria-hidden="true"><span class="up">Votre entreprise,</span></span>
+        <span class="line" aria-hidden="true"><span class="up"><em>visible.</em></span></span>
+        <span class="line" aria-hidden="true"><span class="up">Vos clients,</span></span>
+        <span class="line" aria-hidden="true"><span class="up"><em>accueillis.</em></span></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="hero-lead">Je crée votre site sur-mesure, je vous place sur Google, j'anime vos réseaux sociaux. Et vous pilotez tout depuis votre espace client.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#projet" data-magnetic>Démarrer mon projet <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost btn-lg" href="#tarifs">Voir les tarifs</a>
         </div>
-        <ul class="hero-proof reveal" aria-label="En bref">
+        <ul class="hero-proof" aria-label="En bref">
           <li><b data-count="11">11</b><span>sites livrés</span></li>
           <li><b>Prix fixe</b><span>annoncé avant de commencer</span></li>
           <li><b>48 h</b><span>pour une réponse chiffrée</span></li>
         </ul>
       </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="device device-back"><div class="browser-bar"><i></i><i></i><i></i><span>livelec55.com</span></div><img src="assets/img/realisations/livelec55.webp" alt="" width="960" height="600"></div>
-        <div class="device device-front"><div class="browser-bar"><i></i><i></i><i></i><span>ohmydonutreims.com</span></div><img src="assets/img/realisations/ohmydonut.webp" alt="" width="960" height="600" fetchpriority="high"></div>
-        <figure class="note">
-          <blockquote>« Chaque site, je le dessine et je le code moi-même. Et quand vous m'écrivez, c'est moi qui réponds. »</blockquote>
-          <figcaption class="sign" data-name>Léo</figcaption>
-        </figure>
-      </div>
     </div>
+    <span class="scroll-hint" aria-hidden="true">Défiler</span>
 
     <div class="marquee" aria-label="Quelques métiers accompagnés">
       <div class="marquee-track">
@@ -109,10 +111,18 @@
     </div>
   </section>
 
+  <!-- ===================== MANIFESTE ===================== -->
+  <section class="manifeste" aria-label="L'idée">
+    <div class="wrap">
+      <p class="kicker">L'idée</p>
+      <p class="manifeste-text" id="manifeste">Un site, c'est un magasin au milieu d'une rue. S'il fait noir dehors, personne n'entre. Alors j'allume la vitrine, je remplis la rue, et je laisse quelqu'un à la porte pour accueillir chaque client.</p>
+    </div>
+  </section>
+
   <!-- ===================== LE MOT DE LÉO ===================== -->
   <section class="section lettre" id="apropos" aria-labelledby="lettreTitle">
     <div class="wrap lettre-grid">
-      <div class="lettre-photo reveal" id="aboutPhoto" data-portrait><span class="about-initials" aria-hidden="true">L</span></div>
+      <div class="lettre-photo reveal" id="aboutPhoto" data-portrait><img data-media="atelier" data-parallax alt="" loading="lazy" decoding="async"></div>
       <div class="lettre-text reveal">
         <p class="kicker">Qui je suis</p>
         <h2 class="h2" id="lettreTitle">Une personne,<br><em>pas une agence.</em></h2>
@@ -130,7 +140,7 @@
     <div class="wrap">
       <div class="section-head reveal">
         <p class="kicker">Ce que fait LP Design</p>
-        <h2 class="h2">Un magasin au milieu d'une rue.<br><em class="muted">Puis on remplit la rue.</em></h2>
+        <h2 class="h2">Quatre choses,<br><em>dans le bon ordre.</em></h2>
         <p class="lead">Un magasin sans passage ne vend rien. Du passage sans personne à l'accueil non plus. Je m'occupe des quatre.</p>
       </div>
 
@@ -145,18 +155,7 @@
               <li>Boutons d'appel, WhatsApp, réservation ou devis</li>
             </ul>
           </div>
-          <div class="pillar-visual" aria-hidden="true">
-            <div class="mock">
-              <span class="tag">Exemple</span>
-              <div class="browser-bar"><i></i><i></i><i></i><span>votre-entreprise.fr</span></div>
-              <div class="mock-site">
-                <small>Artisan · Lyon</small>
-                <b>Votre savoir-faire, visible dès la première seconde.</b>
-                <div class="chips"><span class="chip hot">Appeler</span><span class="chip">WhatsApp</span><span class="chip">Devis</span></div>
-                <div class="mock-row"><i></i><i></i><i></i></div>
-              </div>
-            </div>
-          </div>
+          <figure class="pillar-visual"><img data-media="magasin" data-parallax alt="Une boutique à la vitrine éclairée, la nuit" loading="lazy" decoding="async"><figcaption>Image d'illustration</figcaption></figure>
         </article>
 
         <article class="pillar reveal">
@@ -169,18 +168,7 @@
               <li>Google Ads en option, quand vous voulez accélérer</li>
             </ul>
           </div>
-          <div class="pillar-visual" aria-hidden="true">
-            <div class="mock place">
-              <span class="tag">Exemple</span>
-              <div class="place-search"><span class="typed" data-type="électricien près de chez moi"></span><i class="caret"></i></div>
-              <div class="place-map"><span class="pin"></span><span class="pin p2"></span><span class="pin p3"></span></div>
-              <div class="place-card">
-                <b>Votre entreprise</b>
-                <span class="stars">★★★★★</span>
-                <small><span class="open">Ouvert</span> · Ferme à 19:00 · à 600 m</small>
-              </div>
-            </div>
-          </div>
+          <figure class="pillar-visual"><img data-media="carte" data-parallax alt="Une ville vue du ciel, une rue éclairée mène à une boutique" loading="lazy" decoding="async"><figcaption>Image d'illustration</figcaption></figure>
         </article>
 
         <article class="pillar reveal">
@@ -193,17 +181,7 @@
               <li>Vous validez, je publie</li>
             </ul>
           </div>
-          <div class="pillar-visual" aria-hidden="true">
-            <div class="mock social">
-              <span class="tag">Exemple</span>
-              <div class="post">
-                <div class="post-head"><i></i><b>votre_entreprise</b></div>
-                <div class="post-img"><img src="assets/img/realisations/lacaravane.webp" alt="" width="960" height="600" loading="lazy"></div>
-                <div class="post-actions"><span>128 j'aime</span><span>14 commentaires</span></div>
-                <p>Chantier terminé cette semaine. Avant / après, glissez →</p>
-              </div>
-            </div>
-          </div>
+          <figure class="pillar-visual"><img data-media="quartier" data-parallax alt="Une rue animée le soir, des passants marchent vers une boutique" loading="lazy" decoding="async"><figcaption>Image d'illustration</figcaption></figure>
         </article>
 
         <article class="pillar reveal">
@@ -216,14 +194,7 @@
               <li>Vous êtes prévenu dès qu'un prospect écrit</li>
             </ul>
           </div>
-          <div class="pillar-visual" aria-hidden="true">
-            <div class="mock thread">
-              <span class="tag">Exemple</span>
-              <div class="msg in"><small>Client · 21:47</small>Bonjour, vous intervenez sur Lyon ? J'aurais besoin d'un devis pour samedi.</div>
-              <div class="msg out"><small>Assistant IA · 21:47</small>Bonjour ! Oui, Lyon fait partie du secteur. Votre demande est transmise, vous serez rappelé demain avant 10 h.</div>
-              <div class="notice"><i></i>Vous : demande classée dans « Devis ».</div>
-            </div>
-          </div>
+          <figure class="pillar-visual"><img data-media="porte" data-parallax alt="Une porte de boutique entrouverte, la lumière sort" loading="lazy" decoding="async"><figcaption>Image d'illustration</figcaption></figure>
         </article>
       </div>
     </div>
@@ -659,7 +630,7 @@
 <a class="wa-float" id="waFloat" hidden target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 <div class="mobile-cta" id="mobileCta"><a class="btn btn-primary btn-block" href="#projet">Démarrer mon projet · dès 1 090 €</a></div>
 
-<script src="assets/js/config.js?v=6"></script>
-<script src="assets/js/site.js?v=6" defer></script>
+<script src="assets/js/config.js?v=7"></script>
+<script src="assets/js/site.js?v=7" defer></script>
 </body>
 </html>

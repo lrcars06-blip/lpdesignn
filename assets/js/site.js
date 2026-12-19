@@ -298,6 +298,84 @@
     new IntersectionObserver(e => { nearForm = e[0].isIntersecting; apply(); }).observe(target);
     new IntersectionObserver(e => { inHero = e[0].isIntersecting; apply(); }, { threshold: 0.15 }).observe(hero);
   })();
+
+  /* ================= Version cinéma ================= */
+  /* Visuels : adresses dans CONFIG.media */
+  (function () {
+    const M = C.media || {};
+    $$("[data-media]").forEach(el => {
+      const src = M[el.dataset.media]; if (!src) return;
+      if (el.tagName === "VIDEO") {
+        if (reduceMotion) return;
+        el.src = src; el.addEventListener("playing", () => el.classList.add("is-playing"), { once: true });
+        const p = el.play(); if (p && p.catch) p.catch(() => {});
+      } else { el.addEventListener("error", () => el.removeAttribute("src")); el.src = src; }
+    });
+  })();
+
+  /* Préchargeur : compteur court, puis le titre monte */
+  (function () {
+    const root = document.documentElement, l = $("#loader"), n = $("#loaderNum");
+    const ready = () => { root.classList.add("is-ready"); if (l) { l.classList.add("is-done"); setTimeout(() => l.remove(), 1000); } };
+    if (!l || reduceMotion) { ready(); return; }
+    const t0 = performance.now(), D = 1100;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / D); n.textContent = Math.round((1 - Math.pow(1 - p, 3)) * 100);
+      if (p < 1) requestAnimationFrame(step); else setTimeout(ready, 150);
+    };
+    requestAnimationFrame(step);
+    setTimeout(ready, 2500); // filet de sécurité (onglet en arrière-plan)
+  })();
+
+  /* Manifeste : les mots s'allument au défilement */
+  (function () {
+    const el = $("#manifeste"); if (!el) return;
+    const hl = ["j'allume", "la", "vitrine,", "remplis", "rue,", "accueillir"];
+    const words = el.textContent.trim().split(/\s+/); el.textContent = "";
+    let seenAlors = false;
+    const spans = words.map(w => {
+      if (w === "Alors") seenAlors = true;
+      const s = document.createElement("span"); s.className = "w" + (seenAlors && hl.includes(w) ? " hl" : ""); s.textContent = w;
+      el.appendChild(s); el.appendChild(document.createTextNode(" ")); return s;
+    });
+    if (reduceMotion) { spans.forEach(s => s.classList.add("on")); return; }
+    const upd = () => {
+      const r = el.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.45)));
+      const k = Math.round(p * spans.length); spans.forEach((s, i) => s.classList.toggle("on", i < k));
+    };
+    window.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
+  })();
+
+  /* Parallaxe des images et recul du hero */
+  (function () {
+    if (reduceMotion) return;
+    const imgs = $$("[data-parallax]"), media = $(".hero-media");
+    let raf = 0;
+    const upd = () => {
+      raf = 0; const vh = innerHeight;
+      if (media) { const y = Math.min(window.scrollY, vh); media.style.transform = "translate3d(0," + (y * 0.25).toFixed(1) + "px,0) scale(" + (1 + y / vh * 0.08).toFixed(4) + ")"; }
+      imgs.forEach(im => {
+        const r = im.parentElement.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
+        const p = (r.top + r.height / 2 - vh / 2) / vh; im.style.transform = "translate3d(0," + (-p * r.height * 0.14).toFixed(1) + "px,0)";
+      });
+    };
+    window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
+  })();
+
+  /* Curseur et boutons aimantés (souris uniquement) */
+  (function () {
+    const c = $("#cursor"); if (!c || !finePointer || reduceMotion) { if (c) c.remove(); return; }
+    let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
+    const tick = () => { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; c.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)"; raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.2 ? requestAnimationFrame(tick) : 0; };
+    window.addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; c.classList.add("is-on"); c.classList.toggle("is-link", !!e.target.closest("a, button, summary, .work, label.check")); if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+    document.addEventListener("pointerleave", () => c.classList.remove("is-on"));
+    $$("[data-magnetic]").forEach(b => {
+      b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.25).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1) + "px)"; });
+      b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+    });
+  })();
+
 })();
 
 /* ---------- Assistant IA (chat) ---------- */
