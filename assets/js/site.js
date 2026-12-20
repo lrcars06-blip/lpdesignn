@@ -192,10 +192,11 @@
   /* ---------- Hero : mur des réalisations ---------- */
   (function () {
     const wall = $("#wall"), list = C.projects || []; if (!wall || !list.length) return;
-    const cols = window.matchMedia("(max-width: 760px)").matches ? 2 : 3;
+    const cols = window.matchMedia("(max-width: 760px)").matches ? 3 : 5;
     for (let c = 0; c < cols; c++) {
       const col = document.createElement("div"); col.className = "wall-col";
-      const items = list.filter((_, i) => i % cols === c);
+      let items = list.filter((_, i) => i % cols === c);
+      while (items.length && items.length < 6) items = items.concat(items);
       [...items, ...items].forEach((p, k) => {
         const im = new Image(); im.src = "assets/img/realisations/" + p.img + ".webp"; im.alt = ""; im.width = 960; im.height = 600; im.decoding = "async";
         if (k === 0 && c === 0) im.fetchPriority = "high";
@@ -209,7 +210,37 @@
   /* ---------- Animations liées au défilement ---------- */
   (function () {
     const root = document.documentElement;
-    root.classList.add("is-ready");
+
+    // Intro : les sites livrés défilent, le nom s'élargit, le rideau se lève
+    const intro = $("#intro");
+    const reveal = () => root.classList.add("is-ready");
+    if (!intro || !root.classList.contains("intro-on")) reveal();
+    else {
+      const list = C.projects || [], stage = $("#introStage"), count = $("#introCount"), name = $("#introName");
+      $("#introTotal").textContent = String(list.length).padStart(2, "0");
+      const timers = []; let done = false;
+      const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+      const finish = () => {
+        if (done) return; done = true; timers.forEach(clearTimeout);
+        intro.classList.add("is-done"); root.classList.remove("intro-on"); reveal();
+        setTimeout(() => intro.remove(), 1100);
+      };
+      const step = 1500 / Math.max(1, list.length);
+      list.forEach((p, i) => {
+        const im = new Image(); im.alt = ""; im.decoding = "async"; im.src = "assets/img/realisations/" + p.img + ".webp";
+        const a = i / list.length * Math.PI * 2;
+        im.style.setProperty("--r", ((i % 2 ? 1 : -1) * (1.5 + (i * 37 % 5))).toFixed(1) + "deg");
+        im.style.setProperty("--bx", (Math.cos(a) * 85).toFixed(0) + "vw"); im.style.setProperty("--by", (Math.sin(a) * 95).toFixed(0) + "vh");
+        im.style.setProperty("--bd", (list.length - 1 - i) * 22 + "ms");
+        stage.appendChild(im);
+        later(() => { im.classList.add("is-in"); count.textContent = String(i + 1).padStart(2, "0"); name.textContent = p.name; intro.style.setProperty("--ip", ((i + 1) / list.length).toFixed(3)); }, 350 + i * step);
+      });
+      later(() => intro.classList.add("is-wide"), 1150);
+      later(() => intro.classList.add("is-burst"), 2150);
+      later(finish, 2550);
+      intro.addEventListener("click", finish);
+      window.addEventListener("keydown", finish, { once: true });
+    }
     $$(".pillar").forEach((p, i) => p.style.setProperty("--i", i));
     if (reduceMotion) return;
     root.classList.add("js-scrub");
