@@ -550,3 +550,6 @@ legend { margin-bottom: 10px; }
 .plan figcaption span:first-child { font: 800 clamp(30px, 5.2vw, 88px)/.92 var(--sans); font-stretch: calc(62% + var(--p, 1) * 50%); letter-spacing: -.035em; text-transform: uppercase; max-width: 14ch; }
 .plan figcaption span:last-child { font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); text-align: right; max-width: 22ch; }
 @media (max-width: 760px) { .plan { height: 78vh; } .plan figcaption { flex-direction: column; align-items: start; } .plan figcaption span:last-child { text-align: left; } }
+
+/* Tarifs sur fond noir : les offres mises en avant gardent un contour */
+.tarifs .is-featured, .tarifs .sub-hot, .tarifs .is-glow { background: #161615; border: 1px solid var(--accent); }
