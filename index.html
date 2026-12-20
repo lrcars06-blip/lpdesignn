@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LP Design · Création de sites internet, Google et réseaux sociaux pour artisans et commerces</title>
 <meta name="description" content="Sites internet sur-mesure, fiche Google Business, référencement local et réseaux sociaux pour artisans et commerces. Prix fixes dès 1 090 €, suivi mensuel dès 59 €.">
-<meta name="theme-color" content="#0b0d12">
+<meta name="theme-color" content="#0b0b0b">
 <!-- À la mise en ligne sur votre domaine : remplacer https://lpdesignn.vercel.app dans les 3 lignes ci-dessous et dans le bloc JSON-LD. -->
 <link rel="canonical" href="https://lpdesignn.vercel.app/">
 <meta property="og:url" content="https://lpdesignn.vercel.app/">
@@ -20,9 +20,8 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=8">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,9 +39,7 @@
 <body>
 
 <a class="skip" href="#contenu">Aller au contenu</a>
-<div class="loader" id="loader" aria-hidden="true"><span class="loader-mark">LP</span><span class="loader-num" id="loaderNum">0</span></div>
-<div class="cursor" id="cursor" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
+<div class="peek" id="peek" aria-hidden="true"><img alt="" id="peekImg"><span>Voir le site ↗</span></div>
 
 <!-- ===================== NAVIGATION ===================== -->
 <header class="nav" id="nav">
@@ -75,73 +72,51 @@
 
   <!-- ===================== HERO ===================== -->
   <section class="hero" id="contenu">
-    <div class="hero-media" aria-hidden="true">
-      <img class="hero-poster" data-media="heroPoster" alt="" decoding="async" fetchpriority="high">
-      <video class="hero-video" data-media="heroVideo" muted loop playsinline preload="metadata"></video>
-      <div class="hero-shade"></div>
-    </div>
+    <div class="wall" id="wall" aria-hidden="true"></div>
+    <div class="hero-veil" aria-hidden="true"></div>
     <div class="wrap hero-in">
-      <p class="eyebrow"><span class="eyebrow-face" data-portrait><span>L</span></span><span>Bonjour, moi c'est <b data-name>Léo</b>. Je crée des sites pour les artisans et les commerces.</span></p>
-      <h1 class="hero-title" aria-label="Votre entreprise, visible. Vos clients, accueillis.">
-        <span class="line" aria-hidden="true"><span class="up">Votre entreprise,</span></span>
-        <span class="line" aria-hidden="true"><span class="up"><em>visible.</em></span></span>
-        <span class="line" aria-hidden="true"><span class="up">Vos clients,</span></span>
-        <span class="line" aria-hidden="true"><span class="up"><em>accueillis.</em></span></span>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span><span data-name>Léo</span>, développeur web indépendant · artisans et commerces</span></p>
+      <h1 class="hero-title" id="heroTitle" aria-label="Des sites qui ramènent des clients.">
+        <span class="line" aria-hidden="true"><span class="up">Des sites</span></span>
+        <span class="line" aria-hidden="true"><span class="up">qui ramènent</span></span>
+        <span class="line" aria-hidden="true"><span class="up">des clients<i>.</i></span></span>
       </h1>
       <div class="hero-foot">
-        <p class="hero-lead">Je crée votre site sur-mesure, je vous place sur Google, j'anime vos réseaux sociaux. Et vous pilotez tout depuis votre espace client.</p>
+        <p class="hero-lead">Je dessine et je code votre site, je vous place sur Google, j'anime vos réseaux. Derrière, les 11 sites que j'ai déjà livrés.</p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#projet" data-magnetic>Démarrer mon projet <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost btn-lg" href="#tarifs">Voir les tarifs</a>
+          <a class="btn btn-ghost btn-lg" href="#realisations">Voir les 11 sites</a>
         </div>
         <ul class="hero-proof" aria-label="En bref">
-          <li><b data-count="11">11</b><span>sites livrés</span></li>
+          <li><b>11</b><span>sites livrés</span></li>
           <li><b>Prix fixe</b><span>annoncé avant de commencer</span></li>
           <li><b>48 h</b><span>pour une réponse chiffrée</span></li>
         </ul>
       </div>
     </div>
-    <span class="scroll-hint" aria-hidden="true">Défiler</span>
-
-    <div class="marquee" aria-label="Quelques métiers accompagnés">
-      <div class="marquee-track">
-        <span>Électricien · Verdun</span><span>Coach sportif · Menton</span><span>Donuts · Reims</span><span>Institut de beauté · Châlons</span><span>Salle de fête · Bétheny</span><span>Maçonnerie · Verdun</span><span>Sophrologue · Menton</span><span>Salle de musculation · Menton</span><span>Box de stockage · Verdun</span><span>Nail art</span>
-        <span aria-hidden="true">Électricien · Verdun</span><span aria-hidden="true">Coach sportif · Menton</span><span aria-hidden="true">Donuts · Reims</span><span aria-hidden="true">Institut de beauté · Châlons</span><span aria-hidden="true">Salle de fête · Bétheny</span><span aria-hidden="true">Maçonnerie · Verdun</span><span aria-hidden="true">Sophrologue · Menton</span><span aria-hidden="true">Salle de musculation · Menton</span><span aria-hidden="true">Box de stockage · Verdun</span><span aria-hidden="true">Nail art</span>
-      </div>
-    </div>
   </section>
 
-  <!-- ===================== MANIFESTE ===================== -->
-  <section class="manifeste" aria-label="L'idée">
+  <!-- ===================== RÉALISATIONS ===================== -->
+  <section class="section works" id="realisations" aria-labelledby="worksTitle">
     <div class="wrap">
-      <p class="kicker">L'idée</p>
-      <p class="manifeste-text" id="manifeste">Un site, c'est un magasin au milieu d'une rue. S'il fait noir dehors, personne n'entre. Alors j'allume la vitrine, je remplis la rue, et je laisse quelqu'un à la porte pour accueillir chaque client.</p>
+      <div class="section-head reveal">
+        <p class="kicker">Réalisations</p>
+        <h2 class="h2" id="worksTitle"><span id="worksTotal">11</span> sites en ligne.</h2>
+        <p class="lead">De vrais clients, de vraies adresses. Cliquez, ils sont ouverts.</p>
+      </div>
+      <ol class="index" id="worksIndex"></ol>
     </div>
   </section>
 
-  <!-- ===================== LE MOT DE LÉO ===================== -->
-  <section class="section lettre" id="apropos" aria-labelledby="lettreTitle">
-    <div class="wrap lettre-grid">
-      <div class="lettre-photo reveal" id="aboutPhoto" data-portrait><img data-media="atelier" data-parallax alt="" loading="lazy" decoding="async"></div>
-      <div class="lettre-text reveal">
-        <p class="kicker">Qui je suis</p>
-        <h2 class="h2" id="lettreTitle">Une personne,<br><em>pas une agence.</em></h2>
-        <div class="lettre-body" id="aboutBio">
-          <p>Je m'appelle Léo. Je conçois et je code chaque site moi-même, pour des électriciens, des instituts, des coachs, des boutiques, de Verdun à Menton.</p>
-          <p>Pas de modèle acheté, pas de standard téléphonique. Après la mise en ligne, je reste votre contact pour tout ce qui suit : Google, réseaux sociaux, modifications. Je connais votre site parce que je l'ai construit.</p>
-        </div>
-        <p class="sign" data-name>Léo</p>
-      </div>
-    </div>
-  </section>
+  <div class="band" aria-hidden="true"><div class="band-track" id="band"><span>Site internet</span><span>Google</span><span>Réseaux sociaux</span><span>Espace client</span><span>Site internet</span><span>Google</span><span>Réseaux sociaux</span><span>Espace client</span></div></div>
 
   <!-- ===================== L'OFFRE ===================== -->
   <section class="section" id="offre">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="kicker">Ce que fait LP Design</p>
-        <h2 class="h2">Quatre choses,<br><em>dans le bon ordre.</em></h2>
-        <p class="lead">Un magasin sans passage ne vend rien. Du passage sans personne à l'accueil non plus. Je m'occupe des quatre.</p>
+        <h2 class="h2">Ce que je fais pour vous.</h2>
+        <p class="lead">Le site, le passage devant, la vie autour et l'accueil. Les quatre, par la même personne.</p>
       </div>
 
       <div class="pillars">
@@ -155,7 +130,6 @@
               <li>Boutons d'appel, WhatsApp, réservation ou devis</li>
             </ul>
           </div>
-          <figure class="pillar-visual"><img data-media="magasin" data-parallax alt="Une boutique à la vitrine éclairée, la nuit" loading="lazy" decoding="async"><figcaption>Image d'illustration</figcaption></figure>
         </article>
 
         <article class="pillar reveal">
@@ -168,7 +142,6 @@
               <li>Google Ads en option, quand vous voulez accélérer</li>
             </ul>
           </div>
-          <figure class="pillar-visual"><img data-media="carte" data-parallax alt="Une ville vue du ciel, une rue éclairée mène à une boutique" loading="lazy" decoding="async"><figcaption>Image d'illustration</figcaption></figure>
         </article>
 
         <article class="pillar reveal">
@@ -181,7 +154,6 @@
               <li>Vous validez, je publie</li>
             </ul>
           </div>
-          <figure class="pillar-visual"><img data-media="quartier" data-parallax alt="Une rue animée le soir, des passants marchent vers une boutique" loading="lazy" decoding="async"><figcaption>Image d'illustration</figcaption></figure>
         </article>
 
         <article class="pillar reveal">
@@ -194,24 +166,8 @@
               <li>Vous êtes prévenu dès qu'un prospect écrit</li>
             </ul>
           </div>
-          <figure class="pillar-visual"><img data-media="porte" data-parallax alt="Une porte de boutique entrouverte, la lumière sort" loading="lazy" decoding="async"><figcaption>Image d'illustration</figcaption></figure>
         </article>
       </div>
-    </div>
-  </section>
-
-  <!-- ===================== RÉALISATIONS ===================== -->
-  <section class="works" id="realisations" aria-labelledby="worksTitle">
-    <div class="works-sticky">
-      <div class="wrap works-head">
-        <div>
-          <p class="kicker">Réalisations</p>
-          <h2 class="h2" id="worksTitle">Des magasins déjà ouverts.</h2>
-        </div>
-        <p class="works-count mono"><span id="worksIdx">01</span> / <span id="worksTotal">11</span></p>
-      </div>
-      <div class="works-rail" id="worksRail" tabindex="0" aria-label="Liste des réalisations, défilement horizontal"></div>
-      <div class="wrap works-bar" aria-hidden="true"><i id="worksBar"></i></div>
     </div>
   </section>
 
@@ -220,7 +176,7 @@
         <div class="wrap espace-grid">
       <div class="espace-copy reveal">
         <p class="kicker">Espace client <span class="badge-soon" id="espaceBadge">Bientôt disponible</span></p>
-        <h2 class="h2">Votre site, piloté<br><em>depuis votre téléphone.</em></h2>
+        <h2 class="h2">Votre site, piloté depuis votre téléphone.</h2>
         <p class="lead">Fini les SMS perdus et les e-mails éparpillés. Dans votre espace, vous choisissez la page, vous écrivez ce qui change, vous déposez vos photos. Vous suivez chaque demande jusqu'à sa mise en ligne.</p>
         <ul class="espace-list">
           <li><b>Modifier mon site.</b> Horaires, prix, textes, photos : page par page.</li>
@@ -287,12 +243,28 @@
     </div>
   </section>
 
+  <!-- ===================== LE MOT DE LÉO ===================== -->
+  <section class="section lettre" id="apropos" aria-labelledby="lettreTitle">
+    <div class="wrap lettre-grid">
+      <div class="lettre-photo reveal" id="aboutPhoto" data-portrait><span class="about-initials" aria-hidden="true">L</span></div>
+      <div class="lettre-text reveal">
+        <p class="kicker">Qui je suis</p>
+        <h2 class="h2" id="lettreTitle">C'est moi qui fais votre site.</h2>
+        <div class="lettre-body" id="aboutBio">
+          <p>Je m'appelle Léo. Je conçois et je code chaque site moi-même, pour des électriciens, des instituts, des coachs, des boutiques, de Verdun à Menton.</p>
+          <p>Après la mise en ligne, je reste votre contact pour tout ce qui suit : Google, réseaux sociaux, modifications. Je connais votre site, je l'ai construit.</p>
+        </div>
+        <p class="sign" data-name>Léo</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== POURQUOI MOI ===================== -->
   <section class="section" id="pourquoi">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="kicker">Pourquoi LP Design</p>
-        <h2 class="h2">Un interlocuteur, pas un service client.</h2>
+        <h2 class="h2">Seul avec un outil, ou avec moi.</h2>
       </div>
       <div class="versus reveal" role="table" aria-label="Comparaison">
         <div class="versus-row versus-head" role="row"><span role="columnheader"></span><span role="columnheader">Seul, avec un outil en ligne</span><span role="columnheader">Avec LP Design</span></div>
@@ -306,7 +278,7 @@
   </section>
 
   <!-- ===================== TARIFS ===================== -->
-  <section class="section tarifs" id="tarifs">
+  <section class="section tarifs invert" id="tarifs">
     <div class="wrap">
       <div class="section-head center reveal">
         <p class="kicker">Tarifs</p>
@@ -567,7 +539,7 @@
 <footer class="footer">
   <div class="wrap footer-in">
     <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">LP</span><span>LP Design</span></a>
-    <span>Dessiné et codé à la main par <span data-name>Léo</span> · partout en France</span>
+    <span>Dessiné et codé par <span data-name>Léo</span> · partout en France</span>
     <span class="footer-legal">© <span id="year">2026</span> LP Design · <button type="button" class="linkish" data-legal="mentions">Mentions légales</button> · <button type="button" class="linkish" data-legal="confidentialite">Confidentialité</button></span>
   </div>
 </footer>
@@ -630,7 +602,7 @@
 <a class="wa-float" id="waFloat" hidden target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 <div class="mobile-cta" id="mobileCta"><a class="btn btn-primary btn-block" href="#projet">Démarrer mon projet · dès 1 090 €</a></div>
 
-<script src="assets/js/config.js?v=7"></script>
-<script src="assets/js/site.js?v=7" defer></script>
+<script src="assets/js/config.js?v=8"></script>
+<script src="assets/js/site.js?v=8" defer></script>
 </body>
 </html>

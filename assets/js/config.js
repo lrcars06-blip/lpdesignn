@@ -38,18 +38,6 @@ window.CONFIG = {
   // Assistant IA (chat). Nécessite la variable ANTHROPIC_API_KEY sur Vercel. false = bulle masquée.
   chatbot: true,
 
-  /* ---------- Visuels (générés avec Higgsfield) ----------
-     Pour l'instant servis depuis Higgsfield. À la mise en ligne, placer les fichiers
-     dans assets/media/ et remplacer chaque adresse par "assets/media/nom.webp". */
-  media: {
-    heroVideo:  "https://d8j0ntlcm91z4.cloudfront.net/user_39H7enUhQ6XzlD33aNF0zz25d05/hf_20261219_211501_458ac688-2342-444e-af8d-b832887d4bb4.mp4",
-    heroPoster: "https://d8j0ntlcm91z4.cloudfront.net/user_39H7enUhQ6XzlD33aNF0zz25d05/hf_20261219_201620_a12e9c40-9111-4a53-b9f0-40af85b71628.85ec2e67ce93c01ebb9f5c0c12d567002df4427740c248944b4e7764676009c7.png",
-    magasin:    "https://d8j0ntlcm91z4.cloudfront.net/user_39H7enUhQ6XzlD33aNF0zz25d05/hf_20261219_201620_e43e6cec-5e11-430b-a4e5-9b1d07e453c1.42476634813f37915b5cf6000d51f18a039149d0e3ce918621fa6916626c543f.png",
-    carte:      "https://d8j0ntlcm91z4.cloudfront.net/user_39H7enUhQ6XzlD33aNF0zz25d05/hf_20261219_201621_5780f1a1-4756-4e92-a2ef-a187f1489b75.a826af8dee8fc54cde1699efaddb073acff7cce511d24c293fecf22a463baf13.png",
-    quartier:   "https://d8j0ntlcm91z4.cloudfront.net/user_39H7enUhQ6XzlD33aNF0zz25d05/hf_20261219_201622_3440957c-9953-4c16-8143-56f56a0ad23e.046241410e6f3a8ea9f630d7c048fc4c794dc35b788fde0d014001b3d2afee1f.png",
-    porte:      "https://d8j0ntlcm91z4.cloudfront.net/user_39H7enUhQ6XzlD33aNF0zz25d05/hf_20261219_201621_7bde97c9-65bc-428f-a6e9-b9d0b4988356.5e8c7443fd3c5c15a26b7620f0adf6c608428ed0c450e9f14296878b18cbaa1c.png",
-    atelier:    "https://d8j0ntlcm91z4.cloudfront.net/user_39H7enUhQ6XzlD33aNF0zz25d05/hf_20261219_201621_63440b1a-99d1-49c4-822a-c5f30e519edf.3366b883ecbd09218b33c31ece6defdcc17bbf3195d6724de1e1982147659fc1.png"
-  },
 
 
   // Statistiques Plausible, sans cookie : domaine du site, ex. "lpdesign.fr". Vide = aucune statistique.

@@ -8,7 +8,7 @@ assets/css/site.css        styles
 assets/js/config.js        TOUT ce qui se personnalise (coordonnées, avis, réalisations, mentions légales)
 assets/js/site.js          comportements (animations, démo espace client, formulaire)
 assets/img/                images (og-image.jpg = aperçu des liens partagés, realisations/*.webp)
-assets/fonts/              Instrument Serif (titres), Inter (texte), DM Mono
+assets/fonts/              Archivo (largeur variable) et DM Mono
 lp-design-motion.mp4/.webm la vidéo
 ```
 
