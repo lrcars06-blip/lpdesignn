@@ -58,6 +58,12 @@ window.CONFIG = {
   ],
 
   // Réalisations : une ligne par site. L'image va dans assets/img/realisations/ (960×600, webp).
+  // Intro filmée (Higgsfield). introPortrait est facultatif : version verticale pour téléphone.
+  media: {
+    intro: "https://d2ol7oe51mr4n9.cloudfront.net/user_39H7enUhQ6XzlD33aNF0zz25d05/e20fecc2-4214-4a11-ab0a-f8e806e0532c.mp4",
+    introPortrait: "https://d2ol7oe51mr4n9.cloudfront.net/user_39H7enUhQ6XzlD33aNF0zz25d05/afd9bdf2-7076-43d8-bb58-a5c91698a57e.mp4"
+  },
+
   projects: [
     { name: "Oh My Donut", job: "Donuts en click & collect", city: "Reims", url: "https://ohmydonutreims.com", img: "ohmydonut" },
     { name: "Jérémy Quarto", job: "Coach sportif", city: "Menton", url: "https://jeremyquarto.com", img: "jeremyquarto" },

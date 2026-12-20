@@ -515,3 +515,38 @@ legend { margin-bottom: 10px; }
 /* Vidéo : elle grandit en entrant dans l'écran */
 .film video { display: block; }
 .js-scrub .film.reveal { opacity: 1; transform: scale(calc(.8 + var(--p, 1) * .2)); transform-origin: 50% 0; border-radius: calc(var(--radius) + (1 - var(--p, 1)) * 28px); }
+
+/* ============ Version Reims : l'intro filmée et ses plans ============ */
+.intro { display: none; }
+.intro-on { overflow: hidden; }
+.intro-on .intro { position: fixed; inset: 0; z-index: 200; display: block; background: #000; transition: opacity 1.1s var(--ease); }
+.intro.is-done { opacity: 0; pointer-events: none; }
+.intro-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; }
+.intro.is-playing .intro-video { opacity: 1; }
+.intro-load { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 16px; font: 500 11.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); transition: opacity .5s; }
+.intro-load i { width: clamp(80px, 14vw, 180px); height: 1px; background: var(--line-2); position: relative; overflow: hidden; }
+.intro-load i::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: translateX(-100%); animation: introLoad 1.4s var(--ease) infinite; }
+@keyframes introLoad { to { transform: translateX(100%); } }
+.intro.is-playing .intro-load { opacity: 0; }
+.intro-skip { position: absolute; right: clamp(16px, 3vw, 40px); bottom: calc(clamp(16px, 3vw, 36px) + env(safe-area-inset-bottom)); padding: 11px 18px; border: 1px solid rgba(243,242,238,.35); border-radius: 999px; background: rgba(11,11,11,.45); backdrop-filter: blur(8px); color: var(--fg); font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.intro-skip:hover { background: var(--fg); color: #0b0b0b; }
+
+/* Hero : on est dans le bureau, la ville derrière la vitre */
+.hero-bg { position: absolute; inset: -4% 0; z-index: -2; overflow: hidden; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; transform: scale(calc(1.08 + var(--hp, 0) * .14)); opacity: 0; transition: opacity 1.6s .1s; }
+.is-ready .hero-bg img, html:not(.js) .hero-bg img { opacity: .62; }
+.hero-veil { background: linear-gradient(90deg, rgba(11,11,11,.92) 0%, rgba(11,11,11,.66) 38%, rgba(11,11,11,.12) 72%, rgba(11,11,11,.3) 100%), linear-gradient(180deg, rgba(11,11,11,.75) 0%, transparent 22%, transparent 50%, #0b0b0b 97%); }
+@media (max-width: 760px) {
+  .hero-bg img { object-position: 50% 40%; }
+  .is-ready .hero-bg img { opacity: .7; }
+  .hero-veil { background: linear-gradient(180deg, rgba(11,11,11,.7) 0%, rgba(11,11,11,.1) 24%, rgba(11,11,11,.55) 52%, #0b0b0b 90%); }
+}
+
+/* Plans : le voyage continue entre les sections */
+.plan { position: relative; margin: 0; height: min(92vh, 900px); overflow: hidden; background: #000; clip-path: inset(calc((1 - var(--p, 1)) * 9vh) calc((1 - var(--p, 1)) * 7vw) round calc((1 - var(--p, 1)) * 40px)); }
+.plan img { position: absolute; inset: -14% 0; width: 100%; height: 128%; object-fit: cover; transform: translate3d(0, calc((var(--t, .5) - .5) * -16%), 0) scale(calc(1.02 + var(--t, .5) * .1)); will-change: transform; }
+.plan::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,11,.55) 0%, transparent 26%, transparent 58%, rgba(11,11,11,.85) 100%); }
+.plan figcaption { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(22px, 5vh, 56px); padding: 0 clamp(18px, 4vw, 60px); display: flex; justify-content: space-between; align-items: end; gap: 18px; }
+.plan figcaption span:first-child { font: 800 clamp(30px, 5.2vw, 88px)/.92 var(--sans); font-stretch: calc(62% + var(--p, 1) * 50%); letter-spacing: -.035em; text-transform: uppercase; max-width: 14ch; }
+.plan figcaption span:last-child { font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); text-align: right; max-width: 22ch; }
+@media (max-width: 760px) { .plan { height: 78vh; } .plan figcaption { flex-direction: column; align-items: start; } .plan figcaption span:last-child { text-align: left; } }

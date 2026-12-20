@@ -209,7 +209,28 @@
   /* ---------- Animations liées au défilement ---------- */
   (function () {
     const root = document.documentElement;
-    root.classList.add("is-ready");
+
+    // Intro filmée : de Reims vue du ciel jusqu'à l'écran du bureau, puis le site prend le relais
+    const ready = () => root.classList.add("is-ready");
+    const intro = $("#intro"), film = $("#introVideo"), M = C.media || {};
+    if (!intro || !root.classList.contains("intro-on") || !M.intro) { root.classList.remove("intro-on"); if (intro) intro.remove(); ready(); }
+    else {
+      let done = false;
+      const finish = () => {
+        if (done) return; done = true;
+        intro.classList.add("is-done"); root.classList.remove("intro-on"); ready();
+        setTimeout(() => { film.pause(); intro.remove(); }, 1200);
+      };
+      const portrait = window.matchMedia("(max-aspect-ratio: 3/4)").matches;
+      film.src = (portrait && M.introPortrait) || M.intro;
+      film.addEventListener("playing", () => intro.classList.add("is-playing"), { once: true });
+      film.addEventListener("timeupdate", () => { if (film.duration && film.currentTime > film.duration - 0.9) finish(); });
+      film.addEventListener("ended", finish); film.addEventListener("error", finish);
+      const p = film.play(); if (p && p.catch) p.catch(finish);
+      $("#introSkip").addEventListener("click", finish);
+      window.addEventListener("keydown", e => { if (e.key === "Escape") finish(); });
+      setTimeout(() => { if (!intro.classList.contains("is-playing")) finish(); }, 6000);   // réseau trop lent : on n'attend pas
+    }
     $$(".pillar").forEach((p, i) => p.style.setProperty("--i", i));
     if (reduceMotion) return;
     root.classList.add("js-scrub");
@@ -246,6 +267,7 @@
     mark(".steps", 0.82, 0.38, "steps");
     mark(".faq details", 1, 0.74);
     mark(".film", 1, 0.45);
+    mark(".plan", 1, 0.3, "plan");
     const items = $$("[data-scrub]").map(el => ({ el, from: +el.dataset.from || 1, to: +el.dataset.to || 0.45, kind: el.dataset.scrub, last: -1 }));
     const steps = $$(".steps li"), pillars = $$(".pillar"), bands = $$(".band-track[data-band]");
     const hero = $(".hero"), title = $("#heroTitle"), wall = $("#wall"), bar = $("#progress");
@@ -276,6 +298,7 @@
       }
       items.forEach((it, i) => {
         const p = +clamp((it.from * vh - tops[i]) / ((it.from - it.to) * vh)).toFixed(3);
+        if (it.kind === "plan") it.el.style.setProperty("--t", clamp((vh - tops[i]) / (vh + it.el.offsetHeight)).toFixed(3));
         if (p === it.last) return; it.last = p;
         it.el.style.setProperty("--p", p);
         if (it.kind === "words") { const n = Math.round(p * words.length); words.forEach((w, k) => w.classList.toggle("on", k < n)); }
