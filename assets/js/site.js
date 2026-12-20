@@ -7,6 +7,7 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   document.documentElement.classList.add("js");
+  if (!("noModule" in HTMLScriptElement.prototype)) document.documentElement.classList.remove("intro-on");
 
   /* ---------- Aperçu : local, aperçu Vercel de branche ou ?apercu ---------- */
   const host = location.hostname;
@@ -209,7 +210,10 @@
   /* ---------- Animations liées au défilement ---------- */
   (function () {
     const root = document.documentElement;
-    root.classList.add("is-ready");
+    // Le hero se dévoile quand le monogramme a fini de se forger
+    const ready = () => root.classList.add("is-ready");
+    if (root.classList.contains("intro-on")) { window.addEventListener("lp:reveal", ready, { once: true }); setTimeout(() => { ready(); root.classList.remove("intro-on"); }, 9500); }
+    else ready();
     $$(".pillar").forEach((p, i) => p.style.setProperty("--i", i));
     if (reduceMotion) return;
     root.classList.add("js-scrub");

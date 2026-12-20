@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=10">
+<link rel="stylesheet" href="assets/css/site.css?v=12">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,10 +35,20 @@
   "knowsLanguage": "fr"
 }
 </script>
+<link rel="modulepreload" href="assets/vendor/three.module.min.js">
+<script>
+/* Intro : décidée avant le premier affichage pour éviter tout flash du site */
+(function (d) {
+  var c = d.documentElement.classList; c.add("js");
+  if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) c.add("intro-on");
+})(document);
+</script>
 </head>
 <body>
 
 <a class="skip" href="#contenu">Aller au contenu</a>
+<canvas class="stage" id="stage" aria-hidden="true"></canvas>
+<p class="intro-hint" aria-hidden="true">Touchez pour passer</p>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div class="peek" id="peek" aria-hidden="true"><img alt="" id="peekImg"><span>Voir le site ↗</span></div>
 
@@ -73,8 +83,6 @@
 
   <!-- ===================== HERO ===================== -->
   <section class="hero" id="contenu">
-    <div class="wall" id="wall" aria-hidden="true"></div>
-    <div class="hero-veil" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span><span data-name>Léo</span>, développeur web indépendant · artisans et commerces</span></p>
       <h1 class="hero-title" id="heroTitle" aria-label="Des sites qui ramènent des clients.">
@@ -281,7 +289,7 @@
   <div class="band band-2" aria-hidden="true"><div class="band-track" data-band="-1"><span>Prix fixe</span><span>Réponse sous 48 h</span><span>Votre site reste à vous</span><span>Prix fixe</span><span>Réponse sous 48 h</span><span>Votre site reste à vous</span><span>Prix fixe</span><span>Réponse sous 48 h</span><span>Votre site reste à vous</span></div></div>
 
   <!-- ===================== TARIFS ===================== -->
-  <section class="section tarifs invert" id="tarifs">
+  <section class="section tarifs" id="tarifs">
     <div class="wrap">
       <div class="section-head center reveal">
         <p class="kicker">Tarifs</p>
@@ -539,6 +547,7 @@
 </main>
 
 <footer class="footer">
+  <div class="footer-stage" aria-hidden="true"></div>
   <div class="footer-mark" data-scrub data-from="1" data-to="0.78" aria-hidden="true">LP Design</div>
   <div class="wrap footer-in">
     <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">LP</span><span>LP Design</span></a>
@@ -605,7 +614,8 @@
 <a class="wa-float" id="waFloat" hidden target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 <div class="mobile-cta" id="mobileCta"><a class="btn btn-primary btn-block" href="#projet">Démarrer mon projet · dès 1 090 €</a></div>
 
-<script src="assets/js/config.js?v=10"></script>
-<script src="assets/js/site.js?v=10" defer></script>
+<script src="assets/js/config.js?v=12"></script>
+<script src="assets/js/site.js?v=12" defer></script>
+<script type="module" src="assets/js/monogram.js?v=12"></script>
 </body>
 </html>

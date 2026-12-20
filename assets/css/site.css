@@ -515,3 +515,55 @@ legend { margin-bottom: 10px; }
 /* Vidéo : elle grandit en entrant dans l'écran */
 .film video { display: block; }
 .js-scrub .film.reveal { opacity: 1; transform: scale(calc(.8 + var(--p, 1) * .2)); transform-origin: 50% 0; border-radius: calc(var(--radius) + (1 - var(--p, 1)) * 28px); }
+
+/* ============ Version monogramme : l'objet 3D est le fil rouge ============ */
+.stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main, .footer { position: relative; z-index: 1; }
+.section, .band, .hero, .footer { background: transparent; }
+.band { backdrop-filter: blur(6px); background: rgba(11,11,11,.55); }
+
+/* Intro : rien d'autre que l'objet à l'écran */
+.intro-on { overflow: hidden; }
+.intro-on .stage { z-index: 90; background: #0b0b0b; }
+.intro-on .nav, .intro-on .chat, .intro-on .mobile-cta, .intro-on .wa-float, .intro-on .progress { opacity: 0; pointer-events: none; }
+.nav, .chat, .mobile-cta, .progress { transition: opacity 1s .2s; }
+.intro-hint { display: none; }
+.intro-on .intro-hint { display: block; position: fixed; z-index: 91; left: 0; right: 0; bottom: calc(22px + env(safe-area-inset-bottom)); margin: 0; text-align: center; font: 500 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); animation: hint 1.2s 1.4s both; }
+@keyframes hint { from { opacity: 0; } to { opacity: 1; } }
+
+/* Hero : le texte à gauche, l'objet à droite */
+.js-scrub .hero { position: relative; top: auto; }
+.hero { justify-content: center; overflow: visible; }
+.hero-in { padding: 120px 0 60px; }
+.hero-title { font-size: clamp(40px, 5.5vw, 98px); }
+.hero-title .line { white-space: normal; }
+.hero-foot { grid-template-columns: 1fr; max-width: 560px; gap: 24px; }
+.hero-proof { padding-top: 22px; border-top: 1px solid rgba(243,242,238,.16); }
+.hero-foot { border-top: 0; padding-top: 0; margin-top: 30px; }
+.js-scrub .works { border-radius: 0; box-shadow: none; }
+@media (max-width: 859px) {
+  .hero { justify-content: flex-end; }
+  .hero-in { padding: 54svh 0 36px; }
+  .hero-title { font-size: clamp(30px, 9vw, 60px); }
+}
+
+/* Les titres de section laissent la scène à l'objet */
+@media (min-width: 860px) {
+  #realisations .section-head, #offre .section-head, #tarifs .section-head, #methode .section-head { min-height: 82vh; display: flex; flex-direction: column; justify-content: center; max-width: 58%; margin-bottom: 0; }
+  #realisations .section-head .h2, #offre .section-head .h2, #tarifs .section-head .h2, #methode .section-head .h2 { font-size: clamp(40px, 5.2vw, 92px); }
+  .lettre-photo:not(.has-photo) { visibility: hidden; }
+  .lettre-grid { min-height: 80vh; align-items: center; }
+  .steps { max-width: 58%; grid-template-columns: 1fr 1fr; gap: 44px 28px; }
+  .steps::before { display: none; }
+}
+@media (max-width: 859px) {
+  #realisations .section-head, #offre .section-head, #tarifs .section-head, #methode .section-head, .lettre-grid { padding-top: 50svh; }
+  .lettre-photo:not(.has-photo) { display: none; }
+}
+
+/* Lisibilité : le contenu dense se pose sur des surfaces */
+.index li a, .versus, .faq details, .form-card, .tarifs-notes { position: relative; }
+.pillar-text, .offer, .sub, .social-offer { backdrop-filter: blur(10px); }
+.tarifs { clip-path: none; }
+.footer-stage { height: 62vh; }
+.footer { border-top: 0; }
