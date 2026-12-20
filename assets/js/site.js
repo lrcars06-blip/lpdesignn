@@ -206,18 +206,107 @@
     }
   })();
 
-  /* ---------- Titres : la largeur des lettres suit le défilement ---------- */
+  /* ---------- Animations liées au défilement ---------- */
   (function () {
-    document.documentElement.classList.add("is-ready");
+    const root = document.documentElement;
+    root.classList.add("is-ready");
+    $$(".pillar").forEach((p, i) => p.style.setProperty("--i", i));
     if (reduceMotion) return;
-    const title = $("#heroTitle"), band = $("#band"), wall = $("#wall");
+    root.classList.add("js-scrub");
+
+    // Titres : un cache par mot
+    $$(".h2").forEach(h => {
+      const label = h.textContent.trim(); let i = 0;
+      const wrap = node => { const w = document.createElement("span"); w.className = "w"; w.setAttribute("aria-hidden", "true"); const s = document.createElement("span"); s.style.setProperty("--i", i++); s.appendChild(node); w.appendChild(s); return w; };
+      Array.from(h.childNodes).forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; frag.appendChild(/^\s+$/.test(t) ? document.createTextNode(" ") : wrap(document.createTextNode(t))); });
+          h.replaceChild(frag, n);
+        } else if (n.nodeType === 1) { const ph = document.createComment(""); h.replaceChild(ph, n); h.replaceChild(wrap(n), ph); }
+      });
+      h.setAttribute("aria-label", label);
+    });
+
+    // Lettre : un span par mot
+    const bio = $("#aboutBio"), words = [];
+    if (bio) $$("p", bio).forEach(p => {
+      const txt = p.textContent; p.setAttribute("aria-label", txt); p.textContent = "";
+      txt.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { p.appendChild(document.createTextNode(" ")); return; } const s = document.createElement("span"); s.className = "wd"; s.setAttribute("aria-hidden", "true"); s.textContent = t; p.appendChild(s); words.push(s); });
+    });
+
+    // Éléments pilotés : --p passe de 0 à 1 entre deux positions dans l'écran
+    const mark = (sel, from, to, kind) => $$(sel).forEach(e => { e.dataset.scrub = kind || ""; e.dataset.from = from; e.dataset.to = to; });
+    mark("#worksIndex li", 1, 0.62);
+    mark(".espace .phone", 1.05, 0.5);
+    mark("#aboutPhoto", 1, 0.45);
+    mark("#aboutBio", 0.85, 0.3, "words");
+    mark(".versus-row", 1, 0.72);
+    mark("#tarifs", 1, 0.5);
+    mark(".steps", 0.82, 0.38, "steps");
+    mark(".faq details", 1, 0.74);
+    const items = $$("[data-scrub]").map(el => ({ el, from: +el.dataset.from || 1, to: +el.dataset.to || 0.45, kind: el.dataset.scrub, last: -1 }));
+    const steps = $$(".steps li"), pillars = $$(".pillar"), bands = $$(".band-track[data-band]");
+    const hero = $(".hero"), title = $("#heroTitle"), wall = $("#wall"), bar = $("#progress");
+    const docTop = el => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+    const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
     let raf = 0;
+
     const upd = () => {
-      raf = 0; const y = window.scrollY, vh = innerHeight;
-      if (title && y < vh * 1.2) { const p = Math.min(1, y / (vh * 0.8)); title.style.setProperty("--w", (125 - p * 63).toFixed(1)); if (wall) wall.style.setProperty("--lift", (-y * 0.12).toFixed(1) + "px"); }
-      if (band) { const r = band.parentElement.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) band.style.transform = "translate3d(" + (-(vh - r.top) * 0.35).toFixed(1) + "px,0,0)"; }
+      raf = 0;
+      const y = window.scrollY, vh = innerHeight;
+      // lectures
+      const tops = items.map(it => docTop(it.el) - y);
+      const bandR = bands.map(b => b.parentElement.getBoundingClientRect());
+      const pilR = pillars.map(p => p.getBoundingClientRect());
+      const max = root.scrollHeight - vh;
+      const heroH = hero ? hero.offsetHeight : vh;
+      // écritures
+      if (bar) bar.style.setProperty("--sp", max > 0 ? clamp(y / max).toFixed(4) : 0);
+      if (hero) {
+        hero.style.setProperty("--hero-top", Math.min(0, vh - heroH) + "px");
+        hero.classList.toggle("is-off", y > heroH * 1.4);
+        if (y < heroH * 1.3) {
+          const p = clamp(y / (heroH * 0.9));
+          hero.style.setProperty("--hp", p.toFixed(3));
+          if (title) title.style.setProperty("--w", (125 - clamp(y / (vh * 0.8)) * 63).toFixed(1));
+          if (wall) wall.style.setProperty("--lift", (-y * 0.06).toFixed(1) + "px");
+        }
+      }
+      items.forEach((it, i) => {
+        const p = +clamp((it.from * vh - tops[i]) / ((it.from - it.to) * vh)).toFixed(3);
+        if (p === it.last) return; it.last = p;
+        it.el.style.setProperty("--p", p);
+        if (it.kind === "words") { const n = Math.round(p * words.length); words.forEach((w, k) => w.classList.toggle("on", k < n)); }
+        if (it.kind === "steps") steps.forEach((li, k) => li.classList.toggle("is-on", p * steps.length > k + 0.35));
+      });
+      bands.forEach((b, i) => { const r = bandR[i]; if (r.top < vh && r.bottom > 0) b.style.transform = "translate3d(" + (-(+b.dataset.band) * (vh - r.top) * 0.35).toFixed(1) + "px,0,0)"; });
+      pillars.forEach((p, i) => {
+        const next = pilR[i + 1]; if (!next) return;
+        p.style.setProperty("--s", clamp(1 - (next.top - pilR[i].top) / pilR[i].height).toFixed(3));
+      });
     };
-    window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
+    const ask = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    window.addEventListener("load", ask);
+    upd();
+
+    // Prix : le compteur monte à l'arrivée
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(entries => entries.forEach(en => {
+        if (!en.isIntersecting) return; io.unobserve(en.target);
+        const el = en.target, html = el.innerHTML, m = el.textContent.replace(/\s/g, "").match(/^(\d+)(.*)$/); if (!m) return;
+        const end = +m[1], suffix = m[2] ? " " + m[2] : "", t0 = performance.now(), dur = 1400;
+        const step = now => {
+          const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+          if (k < 1) { el.textContent = Math.round(end * e).toLocaleString("fr-FR") + suffix; requestAnimationFrame(step); } else el.innerHTML = html;
+        };
+        requestAnimationFrame(step);
+      }), { threshold: 0.6 });
+      $$(".price > span, #worksTotal").forEach(e => io.observe(e));
+    }
+
     $$("[data-magnetic]").forEach(b => {
       if (!finePointer) return;
       b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.25).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1) + "px)"; });
