@@ -245,6 +245,7 @@
     mark("#tarifs", 1, 0.5);
     mark(".steps", 0.82, 0.38, "steps");
     mark(".faq details", 1, 0.74);
+    mark(".film", 1, 0.45);
     const items = $$("[data-scrub]").map(el => ({ el, from: +el.dataset.from || 1, to: +el.dataset.to || 0.45, kind: el.dataset.scrub, last: -1 }));
     const steps = $$(".steps li"), pillars = $$(".pillar"), bands = $$(".band-track[data-band]");
     const hero = $(".hero"), title = $("#heroTitle"), wall = $("#wall"), bar = $("#progress");

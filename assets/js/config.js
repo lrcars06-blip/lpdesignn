@@ -67,7 +67,8 @@ window.CONFIG = {
     { name: "Nasty Tips", job: "Nail art & press-on nails", city: "", url: "https://nastyjade.vercel.app/", img: "nastyjade" },
     { name: "Aerobox", job: "Box de stockage", city: "Verdun", url: "https://aeroboxxxx.vercel.app/", img: "aerobox" },
     { name: "Sport Factory", job: "Salle de musculation", city: "Menton", url: "https://sportfactory-woad.vercel.app/", img: "sportfactory" },
-    { name: "Mazière & Pansier", job: "Électriciens", city: "Menton", url: "https://maziere-electricite.vercel.app/", img: "maziere" },
+    { name: "OHM Systèmes", job: "Automatismes, alarme et maison connectée", city: "Foameix-Ornel", url: "https://ohmsystemes.vercel.app/", img: "ohmsystemes" },
+    { name: "Marie-Anne Becq", job: "Tapissière", city: "Rampont", url: "https://marieannebis.vercel.app/", img: "marieannebecq" },
     { name: "Angélique Rosier", job: "Sophrologue", city: "Menton", url: "https://angelique-r.vercel.app/", img: "angelique" },
     { name: "CMA", job: "Maçonnerie", city: "Verdun", url: "https://cma-55.vercel.app/", img: "cma55" }
   ]

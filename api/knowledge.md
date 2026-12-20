@@ -7,7 +7,7 @@ Pour modifier une réponse, modifiez ce fichier puis redéployez.
 ## Qui
 - LP Design est une activité indépendante : une seule personne conçoit, code et suit chaque site.
 - Clients : artisans, commerces, indépendants, partout en France. Tout se fait à distance (visio, validation en ligne).
-- Réalisations : Oh My Donut (Reims), Jérémy Quarto (coach, Menton), La Caravane (salle de fête, Bétheny), LivElec (électricien, Verdun), L'Institut d'Orfeuil (Châlons-en-Champagne), Nasty Tips (nail art), Aerobox (Verdun), Sport Factory (Menton), Mazière & Pansier (Menton), Angélique Rosier (sophrologue, Menton), CMA (maçonnerie, Verdun).
+- Réalisations : Oh My Donut (Reims), Jérémy Quarto (coach, Menton), La Caravane (salle de fête, Bétheny), LivElec (électricien, Verdun), L'Institut d'Orfeuil (Châlons-en-Champagne), Nasty Tips (nail art), Aerobox (Verdun), Sport Factory (Menton), Angélique Rosier (sophrologue, Menton), CMA (maçonnerie, Verdun), OHM Systèmes (automatismes et sécurité, Foameix-Ornel), Marie-Anne Becq (tapissière, Rampont).
 
 ## Création de site (prix fixes, HT)
 - Site Essentiel : 1 090 € HT. Site vitrine une page sur-mesure, formulaire de contact, boutons d'appel et WhatsApp, fiche Google Business créée ou optimisée, référencement de base, mise en ligne comprise.

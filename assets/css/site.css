@@ -511,3 +511,7 @@ legend { margin-bottom: 10px; }
   .h2 .w > span { transform: none; }
   .pillar { position: static; }
 }
+
+/* Vidéo : elle grandit en entrant dans l'écran */
+.film video { display: block; }
+.js-scrub .film.reveal { opacity: 1; transform: scale(calc(.8 + var(--p, 1) * .2)); transform-origin: 50% 0; border-radius: calc(var(--radius) + (1 - var(--p, 1)) * 28px); }
